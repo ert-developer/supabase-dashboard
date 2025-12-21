@@ -10,22 +10,14 @@ function App() {
   const [session, setSession] = useState(null);
 
   const handleLogout = async () => {
-    setLoading(true);
-    setWaitlist([]);
-    setCount(0);
-
     await supabase.auth.signOut();
-
     setSession(null);
-    setLoading(false);
   };
 
   // AUTH SESSION
   useEffect(() => {
-    let isMounted = true;
-
     supabase.auth.getSession().then(({ data }) => {
-      if (isMounted) setSession(data.session);
+      setSession(data.session);
     });
 
     const {
@@ -34,16 +26,12 @@ function App() {
       setSession(session);
     });
 
-    return () => {
-      isMounted = false;
-      subscription.unsubscribe();
-    };
+    return () => subscription.unsubscribe();
   }, []);
 
-  // FETCH DATA ONLY AFTER LOGIN
+  // FETCH DATA
   useEffect(() => {
-    if (!session) return;
-    fetchWaitlistData();
+    if (session) fetchWaitlistData();
   }, [session]);
 
   const fetchWaitlistData = async () => {
@@ -67,45 +55,53 @@ function App() {
   if (!session) return <Login />;
 
   return (
-    <div style={{ maxWidth: "1100px", margin: "0 auto", padding: "40px" }}>
-      <div style={{ display: "flex", justifyContent: "space-between" }}>
+    <div className="dashboard">
+      {/* HEADER */}
+      <div className="dashboard-header">
         <h1>Client Dashboard</h1>
-        <button onClick={handleLogout}>Logout</button>
+        <button className="logout-btn" onClick={handleLogout}>
+          Logout
+        </button>
       </div>
 
-      <div style={{ marginBottom: "30px" }}>
-        <h3>Total Registrations</h3>
+      {/* COUNT CARD */}
+      <div className="count-card">
+        <p>Total Registrations</p>
         <h2>{loading ? "Loading..." : count}</h2>
       </div>
 
-      <h2>Waitlist Details</h2>
+      {/* TABLE */}
+      <h2 className="section-title">Waitlist Details</h2>
 
       {loading ? (
         <p>Loading table...</p>
       ) : (
-        <table border="1" cellPadding="10" width="100%">
-          <thead>
-            <tr>
-              <th>Name</th>
-              <th>Email</th>
-              <th>Mobile</th>
-              <th>Registered At</th>
-            </tr>
-          </thead>
-          <tbody>
-            {waitlist.map((row, index) => (
-              <tr key={index}>
-                <td>{row.name}</td>
-                <td>{row.email}</td>
-                <td>{row.mobile}</td>
-                <td>{new Date(row.created_at).toLocaleString()}</td>
+        <div className="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Mobile</th>
+                <th>Registered At</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {waitlist.map((row, index) => (
+                <tr key={index}>
+                  <td>{row.name}</td>
+                  <td>{row.email}</td>
+                  <td>{row.mobile}</td>
+                  <td>{new Date(row.created_at).toLocaleString()}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
     </div>
   );
 }
 
 export default App;
+

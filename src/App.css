@@ -1,86 +1,132 @@
+/* RESET */
 * {
+  margin: 0;
+  padding: 0;
   box-sizing: border-box;
 }
 
+/* PAGE */
 body {
-  margin: 0;
   font-family: Arial, sans-serif;
   background: #f4f6f8;
 }
 
-.app-container {
+/* DASHBOARD */
+.dashboard {
   max-width: 1100px;
-  margin: 0 auto;
-  padding: 30px;
+  margin: auto;
+  padding: 20px;
 }
 
-/* Header */
-.header {
+/* HEADER */
+.dashboard-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 30px;
+  margin-bottom: 24px;
 }
 
 .logout-btn {
-  background: #ff4d4f;
+  background: #e74c3c;
+  color: #fff;
   border: none;
-  color: white;
   padding: 8px 14px;
-  border-radius: 5px;
+  border-radius: 6px;
   cursor: pointer;
 }
 
-.logout-btn:hover {
-  background: #d9363e;
+/* COUNT CARD */
+.count-card {
+  background: #fff;
+  padding: 18px;
+  border-radius: 12px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
 }
 
-/* Card */
-.card {
-  background: white;
-  padding: 25px;
-  border-radius: 10px;
-  width: 280px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  margin-bottom: 30px;
+.count-card p {
+  color: #777;
+  font-size: 14px;
 }
 
-.count {
-  font-size: 36px;
-  font-weight: bold;
-  margin: 10px 0 0;
+.count-card h2 {
+  margin-top: 6px;
+  font-size: 28px;
 }
 
-/* Section */
+/* SECTION */
 .section-title {
-  margin-bottom: 15px;
+  margin-bottom: 12px;
 }
 
-/* Table */
+/* TABLE */
 .table-wrapper {
-  background: white;
-  border-radius: 10px;
   overflow-x: auto;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 table {
   width: 100%;
   border-collapse: collapse;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
 }
 
-th,
-td {
-  padding: 12px 15px;
+th, td {
+  padding: 14px;
   text-align: left;
+  border-bottom: 1px solid #eee;
 }
 
 th {
-  background: #f0f0f0;
-  font-weight: bold;
+  background: #f2f2f2;
+  font-weight: 600;
 }
 
-tr:nth-child(even) {
-  background: #fafafa;
-}
 
+ /* ========================= */
+/* 📱 MOBILE RESPONSIVE */
+/* ========================= */
+@media (max-width: 768px) {
+
+  table,
+  thead,
+  tbody,
+  tr,
+  td {
+    display: block;
+    width: 100%;
+  }
+
+  thead {
+    display: none;
+  }
+
+  tr {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  }
+
+  td {
+    display: flex;
+    justify-content: space-between;
+    justify-content: flex-start;
+    align-items: flex-start;
+    padding: 6px 0;
+    border: none;
+    font-size: 14px;
+    text-align: right; /* value on right */
+  }
+
+  td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #666;
+    text-align: left; /* label on left */
+    margin-right: 12px;
+    flex-shrink: 0;
+  }
+}
